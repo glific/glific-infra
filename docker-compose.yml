@@ -1,0 +1,66 @@
+version: "3.8"
+
+networks:
+  glific_prod:
+    driver: bridge
+
+services:
+  superset:
+    env_file:
+      - superset.env
+    image: superset_glific_prod
+    container_name: superset_glific_prod
+    networks:
+      - glific_prod
+    ports:
+      - 8088:8088
+    depends_on:
+      - redis
+    volumes:
+      - ./host_data:/host_data/
+      - ./scripts:/scripts/
+      - ./logs:/logs/
+
+  redis:
+    image: redis
+    container_name: redis_glific_prod
+    networks:
+      - glific_prod
+
+  celery-beat:
+    image: superset_glific_prod
+    container_name: celery_beat_glific_prod
+    command: celery --app=superset.tasks.celery_app:app beat -s /app/superset_home/celerybeat_schedule
+    env_file:
+      - superset.env
+    depends_on:
+      - superset
+    restart: always
+    networks:
+      - glific_prod
+
+  celery-worker:
+    image: superset_glific_prod
+    container_name: celery_worker_glific_prod
+    command: celery --app=superset.tasks.celery_app:app worker --pool=prefork -O fair -c 4
+    env_file:
+      - superset.env
+    depends_on:
+      - superset
+    restart: always
+    networks:
+      - glific_prod
+
+  celery-flower:
+    image: superset_glific_prod
+    container_name: celery_flower_glific_prod
+    command: celery --app=superset.tasks.celery_app:app flower
+    env_file:
+      - superset.env
+    depends_on:
+      - superset
+    restart: always
+    ports:
+      - 5555:5555
+    networks:
+      - glific_prod
