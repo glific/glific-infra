@@ -72,6 +72,15 @@ THUMBNAIL_CACHE_CONFIG: CacheConfig = {
     "REFRESH_TIMEOUT_ON_RETRIEVAL": True,
 }
 
+TIME_GRAIN_DENYLIST = [
+    "PT1S",  # second
+    "PT1M",  # minute
+    "PT5M",  # 5 minute
+    "PT10M",  # 10 minute
+    "PT15M",  # 15 minute
+    "PT30M",  # half hour
+    "PT1H",  # hour
+]
 
 REDIS_HOST = os.environ["REDIS_HOST"]
 REDIS_PORT = "6379"
