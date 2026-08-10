@@ -11,6 +11,7 @@ SQLALCHEMY_DATABASE_URI = os.environ["SQLALCHEMY_DATABASE_URI"]
 FEATURE_FLAGS = {
     "ENABLE_TEMPLATE_PROCESSING": True,
     "ALERT_REPORTS": True,
+    "ALERT_REPORT_WEBHOOK": True,
     "ALERT_REPORT_TABS": True,
     "DASHBOARD_RBAC": True,
     "DRILL_TO_DETAIL": True,
@@ -127,6 +128,8 @@ RESULTS_BACKEND = RedisCache(
     host=os.environ["REDIS_HOST"], port=6379, key_prefix="superset_results"
 )
 
+# Alerts settings
+ALERT_REPORTS_WEBHOOK_HTTPS_ONLY = True
 
 EMAIL_NOTIFICATIONS = True
 SMTP_HOST = os.environ["SMTP_HOST"]
