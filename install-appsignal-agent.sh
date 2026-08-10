@@ -24,7 +24,7 @@ CONF=/etc/appsignal-agent.conf
 
 APP_NAME=${APPSIGNAL_APP_NAME:-superset}
 ENVIRONMENT=${APPSIGNAL_ENVIRONMENT:-production}
-AGENT_HOSTNAME=${APPSIGNAL_HOSTNAME:-$(hostname)}
+AGENT_HOSTNAME=${APPSIGNAL_HOSTNAME:-superset}
 
 die() { echo "error: $*" >&2; exit 1; }
 
