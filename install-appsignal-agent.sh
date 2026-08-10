@@ -103,10 +103,13 @@ if [ -f "$CONF" ]; then
 fi
 
 echo "==> writing $CONF"
+# NB: the key is `app_env`, not `environment` as the docs example shows. Current
+# agent versions reject the latter with "Required environment variable
+# 'APPSIGNAL_APP_ENV' not present" and refuse to start.
 cat > "$CONF" <<EOF
 push_api_key = "$APPSIGNAL_PUSH_API_KEY"
 app_name = "$APP_NAME"
-environment = "$ENVIRONMENT"
+app_env = "$ENVIRONMENT"
 hostname = "$AGENT_HOSTNAME"
 EOF
 chmod 0600 "$CONF"   # contains the push API key
